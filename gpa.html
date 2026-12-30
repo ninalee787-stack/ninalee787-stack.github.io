@@ -1,0 +1,550 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>똥이 | Portfolio</title>
+
+    <style>
+        /* 기본 설정 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Pretendard', 'Noto Sans KR', sans-serif;
+            background-color: #fffafd;
+            color: #51434a;
+            line-height: 1.7;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* 상단 메뉴 */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 9%;
+            background: #fff;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            border-bottom: 1px solid #f8e5ed;
+        }
+
+        .logo {
+            font-size: 23px;
+            font-weight: 800;
+            color: #e78eae;
+        }
+
+        nav {
+            display: flex;
+            gap: 25px;
+            font-size: 14px;
+        }
+
+        nav a:hover {
+            color: #e78eae;
+        }
+
+        /* 메인 소개 영역 */
+        .hero {
+            min-height: 520px;
+            background: #fdebf2;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 65px 9%;
+            gap: 70px;
+        }
+
+        .hero-text {
+            max-width: 550px;
+        }
+
+        .hero-text .tag {
+            display: inline-block;
+            background: white;
+            color: #dc83a5;
+            padding: 6px 17px;
+            border-radius: 30px;
+            font-size: 13px;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            line-height: 1.3;
+            color: #493b43;
+            margin-bottom: 18px;
+        }
+
+        .hero h1 span {
+            color: #e78eae;
+        }
+
+        .hero p {
+            font-size: 16px;
+            color: #76646d;
+            margin-bottom: 28px;
+        }
+
+        .hero-button {
+            display: inline-block;
+            background: #e78eae;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 25px;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .hero-button:hover {
+            background: #d66e96;
+            transform: translateY(-3px);
+        }
+
+        /* 고양이 그림 */
+        .cat {
+            width: 220px;
+            height: 220px;
+            flex-shrink: 0;
+        }
+
+        /* 공통 섹션 */
+        section {
+            padding: 85px 9%;
+        }
+
+        .section-title {
+            font-size: 30px;
+            margin-bottom: 10px;
+            color: #493b43;
+        }
+
+        .section-subtitle {
+            color: #a28c96;
+            font-size: 14px;
+            margin-bottom: 35px;
+        }
+
+        /* 경험과 활동 */
+        .experience {
+            background: #fffafd;
+        }
+
+        .experience-list {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .experience-card {
+            background: white;
+            border: 1px solid #f6e2eb;
+            border-radius: 18px;
+            padding: 28px 22px;
+            transition: 0.3s;
+        }
+
+        .experience-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px #e9b8cb30;
+        }
+
+        .experience-card .number {
+            color: #e78eae;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .experience-card h3 {
+            margin-top: 12px;
+            font-size: 19px;
+        }
+
+        .experience-card p {
+            color: #9b8790;
+            font-size: 14px;
+            margin-top: 8px;
+        }
+
+        /* 프로젝트 */
+        .projects {
+            background: #fff2f6;
+        }
+
+        .project-list {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+        }
+
+        .project-card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            border: 1px solid #f4dce6;
+            transition: 0.3s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px #e9b8cb40;
+        }
+
+        .project-icon {
+            font-size: 35px;
+            margin-bottom: 15px;
+        }
+
+        .project-card h3 {
+            font-size: 21px;
+            margin-bottom: 10px;
+        }
+
+        .project-card p {
+            color: #99858e;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .project-link {
+            display: inline-block;
+            color: #d9799d;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .project-link:hover {
+            color: #b94e78;
+        }
+
+        /* 연락처 */
+        .contact {
+            text-align: center;
+            background: #fffafd;
+        }
+
+        .contact p {
+            color: #96838c;
+            margin: 15px 0 25px;
+        }
+
+        .github-button {
+            display: inline-block;
+            padding: 12px 28px;
+            border-radius: 30px;
+            background: #e78eae;
+            color: white;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .github-button:hover {
+            background: #d66e96;
+        }
+
+        /* 하단 */
+        footer {
+            text-align: center;
+            padding: 22px;
+            background: #fdebf2;
+            color: #a58c97;
+            font-size: 13px;
+        }
+
+        /* 모바일 화면 대응 */
+        @media (max-width: 768px) {
+            header {
+                padding: 17px 6%;
+            }
+
+            nav {
+                gap: 12px;
+                font-size: 12px;
+            }
+
+            .hero {
+                flex-direction: column-reverse;
+                text-align: center;
+                gap: 25px;
+                padding: 55px 7%;
+            }
+
+            .hero h1 {
+                font-size: 37px;
+            }
+
+            .cat {
+                width: 165px;
+                height: 165px;
+            }
+
+            section {
+                padding: 65px 7%;
+            }
+
+            .experience-list {
+                grid-template-columns: 1fr;
+            }
+
+            .project-list {
+                grid-template-columns: 1fr;
+            }
+
+            .section-title {
+                font-size: 26px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- 상단 메뉴 -->
+    <header>
+        <div class="logo">DDONG'S PORTFOLIO ♡</div>
+
+        <nav>
+            <a href="#about">소개</a>
+            <a href="#experience">활동</a>
+            <a href="#projects">프로젝트</a>
+            <a href="#contact">연락처</a>
+        </nav>
+    </header>
+
+    <!-- 메인 소개 -->
+    <main>
+        <section class="hero" id="about">
+
+            <div class="hero-text">
+                <span class="tag">WELCOME TO MY PORTFOLIO ♡</span>
+
+                <h1>
+                    안녕하세요!<br>
+                    저는 <span>똥이</span>입니다.
+                </h1>
+
+                <p>
+                    국립창원대학교 경영학과<br><br>
+                    경영학을 배우며 세상을 이해하고,<br>
+                    더 나은 가치를 만들어가는 경영학도
+                </p>
+
+                <a href="#experience" class="hero-button">
+                    나에 대해 알아보기 →
+                </a>
+            </div>
+
+            <!-- 외부 이미지 없이 SVG로 만든 귀여운 고양이 -->
+            <div class="cat">
+                <svg viewBox="0 0 220 220"
+                     xmlns="http://www.w3.org/2000/svg">
+
+                    <!-- 귀 -->
+                    <path d="M48 82 L42 25 Q42 16 52 23 L91 54
+                             L129 54 L168 23 Q178 16 178 25
+                             L172 82"
+                          fill="#f3b6ca" stroke="#bd8299"
+                          stroke-width="3" stroke-linejoin="round"/>
+
+                    <!-- 얼굴 -->
+                    <circle cx="110" cy="112" r="80"
+                            fill="#fff8fa" stroke="#bd8299"
+                            stroke-width="3"/>
+
+                    <!-- 눈 -->
+                    <ellipse cx="80" cy="105" rx="6" ry="9"
+                             fill="#51434a"/>
+                    <ellipse cx="140" cy="105" rx="6" ry="9"
+                             fill="#51434a"/>
+
+                    <!-- 코 -->
+                    <path d="M104 120 Q110 114 116 120
+                             Q110 130 104 120"
+                          fill="#e78eae"/>
+
+                    <!-- 입 -->
+                    <path d="M110 128 Q100 140 91 130
+                             M110 128 Q120 140 129 130"
+                          fill="none" stroke="#51434a"
+                          stroke-width="2.5" stroke-linecap="round"/>
+
+                    <!-- 볼터치 -->
+                    <ellipse cx="62" cy="130" rx="12" ry="6"
+                             fill="#f5b6ca" opacity="0.8"/>
+                    <ellipse cx="158" cy="130" rx="12" ry="6"
+                             fill="#f5b6ca" opacity="0.8"/>
+
+                    <!-- 수염 -->
+                    <path d="M43 119 L70 124 M43 133 L70 133
+                             M150 124 L177 119 M150 133 L177 133"
+                          stroke="#bd8299" stroke-width="2"
+                          stroke-linecap="round"/>
+
+                    <!-- 리본 -->
+                    <path d="M148 43 Q126 27 130 52
+                             Q134 65 148 52
+                             Q164 65 167 52
+                             Q170 28 148 43"
+                          fill="#e78eae" stroke="#bd8299"
+                          stroke-width="2"/>
+
+                    <!-- 반짝이 -->
+                    <path d="M28 52 L32 42 L36 52 L46 56
+                             L36 60 L32 70 L28 60 L18 56 Z"
+                          fill="#e78eae"/>
+
+                    <path d="M183 153 L187 144 L191 153
+                             L200 157 L191 161 L187 170
+                             L183 161 L174 157 Z"
+                          fill="#e78eae"/>
+
+                </svg>
+            </div>
+
+        </section>
+
+        <!-- 경험과 활동 -->
+        <section class="experience" id="experience">
+
+            <h2 class="section-title">Experience ♡</h2>
+            <p class="section-subtitle">
+                지금까지의 경험과 활동을 소개합니다.
+            </p>
+
+            <div class="experience-list">
+
+                <div class="experience-card">
+                    <span class="number">01 / EXPERIENCE</span>
+                    <h3>경험 1</h3>
+                    <p>나의 첫 번째 경험과 활동을 소개하는 공간입니다.</p>
+                </div>
+
+                <div class="experience-card">
+                    <span class="number">02 / EXPERIENCE</span>
+                    <h3>경험 2</h3>
+                    <p>나의 두 번째 경험과 활동을 소개하는 공간입니다.</p>
+                </div>
+
+                <div class="experience-card">
+                    <span class="number">03 / EXPERIENCE</span>
+                    <h3>경험 3</h3>
+                    <p>나의 세 번째 경험과 활동을 소개하는 공간입니다.</p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 프로젝트 -->
+        <section class="projects" id="projects">
+
+            <h2 class="section-title">My Projects ♡</h2>
+            <p class="section-subtitle">
+                직접 만들고 경험한 프로젝트입니다.
+            </p>
+
+            <div class="project-list">
+
+                <!-- 학점 계산기 -->
+                <div class="project-card">
+                    <div class="project-icon">📚</div>
+
+                    <h3>학점 계산기</h3>
+
+                    <p>
+                        과목별 학점과 성적을 입력하여
+                        이번 학기 평균 평점을 계산하는 웹 도구입니다.
+                    </p>
+
+                    <a href="학점계산기.html" class="project-link">
+                        프로젝트 보러가기 →
+                    </a>
+                </div>
+
+                <!-- 팀플 공강 찾기 -->
+                <div class="project-card">
+                    <div class="project-icon">🗓️</div>
+
+                    <h3>팀플 공강 찾기</h3>
+
+                    <p>
+                        팀원들의 시간표를 비교하고
+                        함께 가능한 공강 시간을 찾는 프로젝트입니다.
+                    </p>
+
+                    <a href="#" target="_blank"
+                       rel="noopener noreferrer"
+                       class="project-link">
+                        프로젝트 보러가기 →
+                    </a>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 연락처 -->
+        <section class="contact" id="contact">
+
+            <h2 class="section-title">Contact Me ♡</h2>
+
+            <p>
+                저의 활동과 프로젝트가 궁금하다면<br>
+                아래 GitHub를 방문해 주세요!
+            </p>
+
+            <a href="https://github.com/ninalee787-stack"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="github-button">
+                GitHub 방문하기 ↗
+            </a>
+
+        </section>
+    </main>
+
+    <!-- 하단 -->
+    <footer>
+        <p>
+            © <span id="year"></span> DDONG'S PORTFOLIO.
+            Made with ♡
+        </p>
+    </footer>
+
+    <script>
+        // 현재 연도를 자동으로 표시합니다.
+        document.getElementById("year").textContent =
+            new Date().getFullYear();
+
+        // 메뉴를 클릭하면 해당 섹션으로 부드럽게 이동합니다.
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', function(event) {
+                const target = document.querySelector(
+                    this.getAttribute('href')
+                );
+
+                if (target) {
+                    event.preventDefault();
+                    target.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
